@@ -1,0 +1,58 @@
+name: Migrate daily realized releases into monthly ones
+
+# One-off backfill for the `monthly_release` layout (see README "Monthly releases"): moves the
+# pre-switch `<city>-realized-<date>-phone` releases of closed months into
+# `<city>-realized-<YYYY-MM>`, deleting each daily release only after its files + meta are
+# verified in the monthly one. All logic and safety notes: .github/scripts/migrate_daily_to_monthly.py.
+# Resumable - re-dispatch until it reports "left after this run: 0".
+
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: "City id from config/cities.json (empty = all cities)"
+        required: false
+        default: ""
+      month:
+        description: "YYYY-MM, closed months only (empty = all closed months)"
+        required: false
+        default: ""
+      max_days:
+        description: "Max daily releases to process in this run (~8 write API calls each)"
+        required: false
+        default: "40"
+      dry_run:
+        description: "Upload data files and verify, but upload no meta and delete nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: migrate-daily-to-monthly
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Migrate
+        env:
+          CITY: ${{ inputs.city }}
+          MONTH: ${{ inputs.month }}
+          MAX_DAYS: ${{ inputs.max_days }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--max-days "$MAX_DAYS")
+          if [ -n "$CITY" ]; then args+=(--city "$CITY"); fi
+          if [ -n "$MONTH" ]; then args+=(--month "$MONTH"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python .github/scripts/migrate_daily_to_monthly.py "${args[@]}"

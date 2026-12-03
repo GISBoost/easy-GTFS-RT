@@ -78,8 +78,8 @@ under a daily tag are never rebuilt into the monthly one.
 Consumers look up the daily tag first and fall back to the monthly one. `gtfs-dashboard`'s
 `refresh-manifest.yml` expands monthly releases into per-day entries from the meta files.
 
-Enabled for: `lodz` (pilot since 2026-10-06), `poznan`, `szczecin`, `boston`, `gdansk` (since
-2026-12-03). Days before a city's switch remain in daily releases.
+Enabled for every city: `lodz` since 2026-10-06 (pilot), all others since the 2026-12-03 build. Older daily releases are being moved into
+the monthly ones by `migrate_daily_to_monthly.yml` (closed months only; see that workflow).
 
 ## Current approach: recording via a phone (Termux, TX-*)
 
