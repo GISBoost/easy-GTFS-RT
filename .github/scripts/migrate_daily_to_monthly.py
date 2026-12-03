@@ -53,7 +53,7 @@ def meta_from(release, city, date):
     if not m:
         sys.exit(f"{release['tag_name']}: body doesn't match the expected wording - refusing to guess its stats")
     dirs, matched, corrected, coverage = m.groups()
-    return {"city": city, "date": date, "source": "phone", "built_at": release["created_at"],
+    return {"city": city, "date": date, "source": "phone", "built_at": release["published_at"],
             "recording_dirs": int(dirs), "observations_matched": int(matched),
             "segments_corrected": int(corrected), "coverage": coverage,
             "migrated_from": release["tag_name"]}
@@ -63,7 +63,7 @@ def selftest():
     body = ("Automated build from phone-recorded data (TX-2/TX-3). P50/P85 corrected GTFS from 2026-08-01's "
             "recording (1 recording directory merged, 390212 observations matched, 287241 segments corrected). "
             "Actual recorded coverage: 06:00-06:16, 16:17-22:00. Static GTFS as downloaded ...")
-    m = meta_from({"body": body, "created_at": "T", "tag_name": "x-realized-2026-08-01-phone"}, "x", "2026-08-01")
+    m = meta_from({"body": body, "published_at": "T", "tag_name": "x-realized-2026-08-01-phone"}, "x", "2026-08-01")
     assert (m["recording_dirs"], m["observations_matched"], m["segments_corrected"], m["coverage"]) == \
         (1, 390212, 287241, "06:00-06:16, 16:17-22:00"), m
 
