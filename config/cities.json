@@ -77,27 +77,27 @@
   },
   "lublin": {
     "display_name": "Lublin",
-    "static_gtfs_url": "https://cdn.zbiorkom.live/gtfs/lublin.zip"
+    "static_gtfs_url": "https://api.zbiorkom.live/api6-open/lublin/gtfs/default"
   },
   "radom": {
     "display_name": "Radom",
-    "static_gtfs_url": "https://cdn.zbiorkom.live/gtfs/radom.zip"
+    "static_gtfs_url": "https://api.zbiorkom.live/api6-open/radom/gtfs/default"
   },
   "rybnik": {
     "display_name": "Rybnik",
-    "static_gtfs_url": "https://cdn.zbiorkom.live/gtfs/rybnik.zip"
+    "static_gtfs_url": "https://api.zbiorkom.live/api6-open/rybnik/gtfs/default"
   },
   "elblag": {
     "display_name": "Elbląg",
-    "static_gtfs_url": "https://cdn.zbiorkom.live/gtfs/elblag.zip"
+    "static_gtfs_url": "https://api.zbiorkom.live/api6-open/elblag/gtfs/default"
   },
   "przemysl": {
     "display_name": "Przemyśl",
-    "static_gtfs_url": "https://cdn.zbiorkom.live/gtfs/przemysl.zip"
+    "static_gtfs_url": "https://api.zbiorkom.live/api6-open/przemysl/gtfs/default"
   },
   "suwalki": {
     "display_name": "Suwałki",
-    "static_gtfs_url": "https://cdn.zbiorkom.live/gtfs/suwalki.zip"
+    "static_gtfs_url": "https://api.zbiorkom.live/api6-open/suwalki/gtfs/default"
   },
   "gzm": {
     "display_name": "GZM (Górnośląsko-Zagłębiowska Metropolia)",
