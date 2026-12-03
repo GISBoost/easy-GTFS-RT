@@ -16,34 +16,41 @@
   },
   "prague": {
     "display_name": "Prague",
+    "monthly_release": true,
     "static_gtfs_url": "http://data.pid.cz/PID_GTFS.zip"
   },
   "rome": {
     "display_name": "Rome",
+    "monthly_release": true,
     "static_gtfs_url": "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip"
   },
   "turin": {
     "display_name": "Turin",
+    "monthly_release": true,
     "static_gtfs_url": "https://www.gtt.to.it/open_data/gtt_gtfs.zip"
   },
   "vilnius": {
     "display_name": "Vilnius",
+    "monthly_release": true,
     "static_gtfs_url": "http://www.stops.lt/vilnius/vilnius/gtfs.zip",
     "timezone": "Europe/Vilnius"
   },
   "sofia": {
     "display_name": "Sofia",
+    "monthly_release": true,
     "static_gtfs_url": "https://gtfs.sofiatraffic.bg/api/v1/static",
     "timezone": "Europe/Sofia"
   },
   "bucharest": {
     "display_name": "Bucharest",
+    "monthly_release": true,
     "static_gtfs_url": "https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip",
     "timezone": "Europe/Bucharest",
     "exclude_route_ids": ["968", "969", "970", "971", "999"]
   },
   "lisbon": {
     "display_name": "Lisbon",
+    "monthly_release": true,
     "static_gtfs_url": "https://gateway.carris.pt/gateway/gtfs/api/v2.11/GTFS",
     "timezone": "Europe/Lisbon"
   },
@@ -55,6 +62,7 @@
   },
   "brisbane": {
     "display_name": "Brisbane",
+    "monthly_release": true,
     "static_gtfs_url": "https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip",
     "timezone": "Australia/Brisbane"
   },
@@ -65,60 +73,74 @@
   },
   "warszawa": {
     "display_name": "Warszawa",
+    "monthly_release": true,
     "static_gtfs_url": "https://mkuran.pl/gtfs/warsaw.zip"
   },
   "krakow": {
     "display_name": "Kraków",
+    "monthly_release": true,
     "static_gtfs_url": "https://gtfs.ztp.krakow.pl/GTFS_KRK.zip"
   },
   "rzeszow": {
     "display_name": "Rzeszów",
+    "monthly_release": true,
     "static_gtfs_url": "https://www.mpkrzeszow.pl/gtfs/latest.zip"
   },
   "kielce": {
     "display_name": "Kielce",
+    "monthly_release": true,
     "static_gtfs_url": "https://ztm.kielce.pl/GTFS/GTFS.zip"
   },
   "lublin": {
     "display_name": "Lublin",
+    "monthly_release": true,
     "static_gtfs_url": "https://api.zbiorkom.live/api6-open/lublin/gtfs/default"
   },
   "radom": {
     "display_name": "Radom",
+    "monthly_release": true,
     "static_gtfs_url": "https://api.zbiorkom.live/api6-open/radom/gtfs/default"
   },
   "rybnik": {
     "display_name": "Rybnik",
+    "monthly_release": true,
     "static_gtfs_url": "https://api.zbiorkom.live/api6-open/rybnik/gtfs/default"
   },
   "elblag": {
     "display_name": "Elbląg",
+    "monthly_release": true,
     "static_gtfs_url": "https://api.zbiorkom.live/api6-open/elblag/gtfs/default"
   },
   "przemysl": {
     "display_name": "Przemyśl",
+    "monthly_release": true,
     "static_gtfs_url": "https://api.zbiorkom.live/api6-open/przemysl/gtfs/default"
   },
   "suwalki": {
     "display_name": "Suwałki",
+    "monthly_release": true,
     "static_gtfs_url": "https://api.zbiorkom.live/api6-open/suwalki/gtfs/default"
   },
   "gzm": {
     "display_name": "GZM (Górnośląsko-Zagłębiowska Metropolia)",
+    "monthly_release": true,
     "static_gtfs_ckan_package_id": "317435cc-0075-4d10-b8ef-6e9b0010e90a"
   },
   "zagreb": {
     "display_name": "Zagreb",
+    "monthly_release": true,
     "static_gtfs_url": "https://www.zet.hr/gtfs-scheduled/latest",
     "timezone": "Europe/Zagreb"
   },
   "nicosia": {
     "display_name": "Nicosia",
+    "monthly_release": true,
     "static_gtfs_url": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C9_google_transit.zip&rel=True",
     "timezone": "Asia/Nicosia"
   },
   "ljubljana": {
     "display_name": "Ljubljana",
+    "monthly_release": true,
     "static_gtfs_url": "https://data.lpp.si/api/gtfs/feed.zip",
     "timezone": "Europe/Ljubljana"
   }
