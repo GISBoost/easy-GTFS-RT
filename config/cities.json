@@ -6,10 +6,12 @@
   },
   "poznan": {
     "display_name": "Poznań",
+    "monthly_release": true,
     "static_gtfs_url": "https://www.ztm.poznan.pl/pl/dla-deweloperow/getGTFSFile"
   },
   "szczecin": {
     "display_name": "Szczecin",
+    "monthly_release": true,
     "static_gtfs_url": "https://www.zditm.szczecin.pl/storage/gtfs/gtfs.zip"
   },
   "prague": {
@@ -47,6 +49,7 @@
   },
   "boston": {
     "display_name": "Boston",
+    "monthly_release": true,
     "static_gtfs_url": "https://cdn.mbta.com/MBTA_GTFS.zip",
     "timezone": "America/New_York"
   },
@@ -57,6 +60,7 @@
   },
   "gdansk": {
     "display_name": "Gdańsk",
+    "monthly_release": true,
     "static_gtfs_url": "https://ckan.multimediagdansk.pl/dataset/c24aa637-3619-4dc2-a171-a23eec8f2172/resource/30e783e4-2bec-4a7d-bb22-ee3e3b26ca96/download/gtfsgoogle.zip"
   },
   "warszawa": {

@@ -64,6 +64,23 @@ hardcoded `lodz-`/`Łódź` naming. Adding a city is a `config/cities.json` entr
 matching per-city config on the phone (`easy-OTP`'s `scripts/termux/README.md` has the runbook)
 — no other workflow changes needed.
 
+### Monthly releases (`monthly_release`)
+
+A city with `"monthly_release": true` in `config/cities.json` publishes into **one release per
+month**, `<city>-realized-<YYYY-MM>`, instead of one `<city>-realized-<date>-phone` release per day
+(the repo had passed 3,600 releases). Each built day uploads its dated files into that month's
+release (`<city>_realized_<date>_p50.zip`, `_p85.zip`, `<city>_static_gtfs_<date>.zip`, diff chart,
+tidy table) and then, **last**, `<city>_meta_<date>.json` with the per-day stats that a daily
+release keeps in its body. The meta file is the completion marker: the idempotency guard treats a
+day as built only once it is present, so a retry finishes an interrupted upload. Days already built
+under a daily tag are never rebuilt into the monthly one.
+
+Consumers look up the daily tag first and fall back to the monthly one. `gtfs-dashboard`'s
+`refresh-manifest.yml` expands monthly releases into per-day entries from the meta files.
+
+Enabled for: `lodz` (pilot since 2026-10-06), `poznan`, `szczecin`, `boston`, `gdansk` (since
+2026-12-03). Days before a city's switch remain in daily releases.
+
 ## Current approach: recording via a phone (Termux, TX-*)
 
 **As of 2026-07-14, this is the only actively producing pipeline.** Recording moved off
