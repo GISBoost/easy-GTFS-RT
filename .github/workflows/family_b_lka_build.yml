@@ -150,6 +150,72 @@ jobs:
           echo "observations=${OBSERVATIONS}" >> "$GITHUB_OUTPUT"
           echo "corrected=${CORRECTED}" >> "$GITHUB_OUTPUT"
 
+      - name: Refuse to publish a silently-empty realized GTFS
+        # Known gotcha (easy-R5 CLAUDE.md: "data without active trips = silent walk-only" -
+        # the same failure mode, just one repo over): build_realized.py copies
+        # calendar_dates.txt straight from whatever polish_trains.zip this job downloaded
+        # above, filtered only by service_id, never by $DATE (see
+        # easy-otp-src/tools/family_b_realized/build_realized.py:_filter_static_by_agency).
+        # Its own README says --static "must be current on the service day", but this
+        # workflow always feeds it TODAY's live feed regardless of how far in the past
+        # $DATE is. mkuran.pl's feed periodically rolls its calendar over to a new
+        # timetable edition and does not retain history for superseded dates - confirmed
+        # 2026-09-13 for LKA specifically: the live polish_trains.zip's LKA calendar_dates
+        # had zero entries before 2026-09-12. Any $DATE before an edition rollover then
+        # silently produces a "realized" GTFS with 0 active trips (walk-only-equivalent to
+        # a downstream router). This step turns that into a loud, non-published failure.
+        id: activity_check
+        if: steps.existing_release.outputs.exists != 'true'
+        env:
+          DATE: ${{ steps.resolve.outputs.date }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv
+          import io
+          import os
+          import sys
+          import zipfile
+
+          date_env = os.environ["DATE"]
+          date_compact = date_env.replace("-", "")
+          path = f"lka_realized_{date_env}_p50.zip"
+
+          with zipfile.ZipFile(path) as zf:
+              names = set(zf.namelist())
+              if "calendar_dates.txt" not in names and "calendar.txt" not in names:
+                  print("::warning::no calendar.txt/calendar_dates.txt in the built GTFS - "
+                        "cannot check for active trips, skipping.")
+                  sys.exit(0)
+
+              with zf.open("trips.txt") as fh:
+                  trip_service = {
+                      row["trip_id"]: row["service_id"]
+                      for row in csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8-sig"))
+                  }
+
+              active_services = set()
+              if "calendar_dates.txt" in names:
+                  with zf.open("calendar_dates.txt") as fh:
+                      for row in csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8-sig")):
+                          if row["date"] == date_compact and row["exception_type"] == "1":
+                              active_services.add(row["service_id"])
+              # calendar.txt (weekday flags) intentionally not consulted: every LKA build
+              # observed so far ships calendar_dates.txt only. Add weekday-flag handling
+              # here if a future feed actually carries calendar.txt.
+
+          active_trips = sum(1 for sid in trip_service.values() if sid in active_services)
+          print(f"active LKA trips on {date_env}: {active_trips}")
+          if active_trips == 0:
+              print(
+                  "::error::0 active LKA trips on the target date in the built realized "
+                  "GTFS - the downloaded static feed's calendar likely doesn't cover this "
+                  "date (national timetable edition rollover upstream). Refusing to "
+                  "publish a silently-empty 'realized' release."
+              )
+              sys.exit(1)
+          PY
+
       - name: Publish GitHub Release (in this repo — never in easy-OTP)
         if: steps.existing_release.outputs.exists != 'true'
         env:
